@@ -1,173 +1,90 @@
-# 🎮 Laravel Gamified Live Coding
+# Laravel CRUD Quest — Product CRUD, Step by Step
 
-Learn Laravel **step by step** like a game! 🚀
+A gamified Laravel 12 live-coding project that teaches full CRUD (Create, Read, Update, Delete) on a `Product` entity through six guided steps, ending in a complete management page. Each step is a working page backed by `ProductController` and Eloquent.
 
-## ⚡ Setup (Get Ready to Play)
+## The six steps
 
-After cloning the repo, set up the project:
+1. **Migration** — static walkthrough page for creating the `products` table
+2. **Create** — product creation form (validated) with the latest products listed
+3. **Read** — product list with search by exact product name
+4. **Update** — pick a product and edit it via an update form
+5. **Delete** — delete products from the list
+6. **Complete** — one master page combining create, update, and delete
 
-1. **Install PHP dependencies:**
+Progress/unlock state on the home page is kept in the browser (`localStorage`).
 
-   ```bash
-   composer install
-   ```
+## Tech stack
 
-2. **Copy the `.env` file:**
+- PHP `^8.2`, Laravel `^12.0` (`laravel/framework`, `laravel/tinker`)
+- Blade templates with inline CSS/JavaScript; Vite 7, Tailwind CSS 4, and Axios in `package.json`
+- SQLite by default (`.env.example` sets `DB_CONNECTION=sqlite`)
+- Eloquent ORM; `Product` mass-assignable fields: `name`, `description`, `price`, `stock`
+- PHPUnit 11 (currently only the default example tests)
 
-   ```bash
-   cp .env.example .env
-   ```
+## Data model
 
-3. **Generate the app key:**
+`products` table (`database/migrations/2026_01_29_081840_create_products_table.php`): `id`, `name` (string), `description` (nullable text), `price` (decimal 8,2), `stock` (integer), timestamps.
 
-   ```bash
-   php artisan key:generate
-   ```
+## Routes
 
-4. **Update `.env` with your database info** and make sure your database exists.
+| Method | URI | Name | Purpose |
+|---|---|---|---|
+| GET | `/` | — | Quest home / step index |
+| GET | `/crud-quest/step-1-migration` | — | Step 1: migration walkthrough |
+| GET | `/crud-quest/step-2-create` | `products.create` | Step 2: create form |
+| POST | `/products` | `products.store` | Store a product |
+| GET | `/crud-quest/step-3-read` | `products.read` | Step 3: list + search |
+| GET | `/crud-quest/step-4-update` | `products.edit` | Step 4: edit form |
+| PUT | `/products/{id}` | `products.update` | Update a product |
+| GET | `/crud-quest/step-5-delete` | `products.delete_page` | Step 5: delete page |
+| DELETE | `/products/{id}` | `products.destroy` | Delete a product |
+| GET | `/crud-quest/step-6-complete` | `products.master` | Step 6: complete CRUD page |
+| POST | `/master/store` | `master.store` | Store from the master page |
+| PUT | `/master/update/{id}` | `master.update` | Update from the master page |
+| DELETE | `/master/destroy/{id}` | `master.destroy` | Delete from the master page |
 
-5. **Run database migrations:**
-
-   ```bash
-   php artisan migrate
-   ```
-
-6. **Start the development server:**
-
-   ```bash
-   php artisan serve
-   ```
-
-Now you’re ready to play!
-
----
-## 📋 How It Works
-
-Four levels to master Laravel:
-
-1. **Level 1 – Dirty Route** ❌: Works, but bad practice
-2. **Level 2 – Controller** ✅: Cleaner, organized code
-3. **Level 3 – Middleware** 🛡️: Security & control
-4. **Level 4 – Full System** 🏆: All concepts combined
-
-### Features
-
-* Click 🔒 locks to unlock levels
-* Your progress is saved automatically
-* Progress bar shows how far you are
-* Reset anytime with **Ctrl+Shift+R** or the floating button
-
----
-
-## 🗂️ Files You’ll See
+## Project structure
 
 ```
-├── index.blade.php             # Main menu
-├── vip-space-level-1.blade.php # Level 1: Route with Closure
-├── vip-space-level-2.blade.php # Level 2: Controller
-├── vip-space-level-3.blade.php # Level 3: Middleware
-└── vip-space.blade.php         # Level 4: Full system
+app/Http/Controllers/ProductController.php  # All CRUD step actions
+app/Models/Product.php                      # Product model ($fillable fields)
+resources/views/crud-index.blade.php        # Quest home
+resources/views/crud-step-1-migration.blade.php
+resources/views/crud-step-2-create.blade.php
+resources/views/crud-step-3-read.blade.php
+resources/views/crud-step-4-update.blade.php
+resources/views/crud-step-5-delete.blade.php
+resources/views/crud-step-6-complete.blade.php
+routes/web.php                              # All routes above
 ```
 
----
----
+## Getting started
 
-## 🎨 Extra Fun
+Requirements: PHP 8.2+, Composer, and Node.js/npm.
 
-* Add levels by creating new view & updating index
-* Change animations by editing `@keyframes` in CSS
-
----
-
-## 📱 Works On Any Device
-
-* Desktop / Laptop / Tablet / Mobile
-
----
-
-## 🎓 What You’ll Learn
-
-* Routes (Closure vs Controller)
-* Controllers (MVC structure)
-* Middleware (Security)
-* Blade Views (Templates)
-* Redirects & error handling
-* Query parameters
-* Best practices
-
----
-
-## 📝 Quick Tips
-
-* Test each level first
-* Watch how code changes live
-* Ask questions if confused
-* Click locks as you finish levels
-* Reset anytime if stuck
-
----
-
-## ⚡ Controls
-
-* 🔒 Click locks to unlock/lock levels
-* Progress auto-saved
-* Reset with **Ctrl+Shift+R** or button
-* Dev console: `resetProgress()`
-
----
-
-## 🐞 Problems?
-
-* Page not loading → check `resources/views/` & run `php artisan view:clear`
-* Middleware broken → check Kernel.php / restart server
-* Styles missing → make sure Google Fonts loads
-
----
-
-**Go level up your Laravel skills! 🎮**
-
----
-## 🎮 Interactive Controls
-
-### Unlock/Lock Levels
-
-* Click 🔒 to toggle
-* ✅ = unlocked, 🔒 = locked
-* Progress auto-saved
-
-### Reset Progress
-
-* **Floating button**: "🔄 Reset"
-* **Shortcut**: `Ctrl + Shift + R`
-* **Console**: `resetProgress()`
-
-```javascript
-// Reset all progress
-resetProgress()
+```bash
+git clone https://github.com/Abd0id/CRUD-laravel.git
+cd CRUD-laravel
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run build
+php artisan serve
 ```
 
-### Dev Console
+Then open <http://127.0.0.1:8000> and start the quest. SQLite is used by default; to use another database, update `DB_CONNECTION` and the `DB_*` values in `.env` (see `.env.example`).
 
-* View unlocked levels, commands, and debug messages
+## Tests
 
----
+```bash
+php artisan test
+```
 
-## 🐛 Troubleshooting
+## What this project demonstrates
 
-* **Page doesn’t load** → Ensure views in `resources/views/`, run `php artisan view:clear`
-* **Middleware not working** → Check Kernel.php or bootstrap/app.php, restart server
-* **Styles not applying** → Ensure inline CSS loads, check Google Fonts connectivity
-
----
-
-## 📝 License
-
-Free to use for Laravel presentations & trainings
-
-## 🤝 Contribution
-
-Contributions and feedback welcome!
-
----
-
-**Happy live coding! 🚀**
+- Routing to controller actions with named routes
+- Eloquent create/read/update/delete with mass assignment and request validation
+- Blade views, forms with CSRF protection and method spoofing (`PUT`/`DELETE`)
+- Redirects with flash success messages
